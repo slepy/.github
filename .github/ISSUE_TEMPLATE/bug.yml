@@ -1,0 +1,35 @@
+name: Blad
+description: Cos dziala inaczej, niz powinno
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Co sie dzieje
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Czego oczekiwano
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki do odtworzenia
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Gdzie
+      placeholder: "firma, magazyn, aplikacja (backoffice/WMS/POS), srodowisko"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Zrzuty ekranu, logi, numery dokumentow
