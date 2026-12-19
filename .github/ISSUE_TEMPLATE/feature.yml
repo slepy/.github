@@ -1,0 +1,46 @@
+name: Funkcja
+description: Nowa funkcja lub zmiana zachowania systemu
+labels: ["type:feature", "needs-spec"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Historia uzytkownika
+      description: "Jako <rola> chce <cel>, aby <korzysc>."
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: Obszar (bounded context)
+      multiple: true
+      options: [organization, catalog, parties, pricing, sales, warehouse, purchasing, invoicing, intercompany, integrations, frontend]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kryteria akceptacji (Given / When / Then)
+      description: Kazde kryterium zamieni sie w test. Bez nich zadanie nie dostanie etykiety ai-ready.
+      value: |
+        - Given ...
+          When ...
+          Then ...
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Reguly domenowe i przypadki brzegowe
+      description: Np. co przy braku stanu, przy dwoch firmach, przy korekcie dokumentu.
+  - type: input
+    id: permissions
+    attributes:
+      label: Wymagane uprawnienia
+      placeholder: np. warehouse.documents.pz.approve
+  - type: checkboxes
+    id: critical
+    attributes:
+      label: Obszar krytyczny
+      options:
+        - label: Dotyczy stanow magazynowych, pieniedzy, faktur/KSeF, uprawnien lub migracji danych
